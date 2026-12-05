@@ -1,0 +1,25 @@
+// 核战冲突（空战历史子模式 103，标签 nuclear_escalation_air_realistic）机器人持续出机。
+//
+// 问题：启动器把调参 airBotRespawns（只允许 1–10）原样写进任务的 numBotRespawns。
+// 引擎把它当作"每个机器人一共能出生几次"。核战任务时限 90 分钟、票数 9000，
+// 机器人平均约 2.8 分钟阵亡一次，10 次大约 25 分钟就用完，之后整队不再出飞机，
+// 一方没有可用飞机时票数被瞬间清零，对局提前结束。
+//
+// 做法：服务端脚本包一层匹配器的 enqueue，只对核战冲突把出战计划里的 airBotRespawns
+// 提高到 99（见 server/index.ts 顶部的常量）。其他模式、玩家自己的重生规则都不变。
+{
+  "format": 1,
+  "id": "wto-nuke-bots",
+  "name": {
+    "zh-CN": "核战冲突：机器人持续出机",
+    "en": "Nuclear Escalation: bots keep respawning"
+  },
+  "version": "0.1.0",
+  "author": "HenryLewis",
+  "description": {
+    "zh-CN": "核战冲突模式里把每个机器人的出生次数上限从 1–10 提高到 99，避免中后期机器人不再出飞机、对局提前结束。",
+    "en": "Raises per-bot spawn limit to 99 in Nuclear Escalation so AI aircraft keep spawning for the whole battle."
+  },
+  "api_version": "0.1-experimental",
+  "game_versions": ["2.61.0.*"]
+}
